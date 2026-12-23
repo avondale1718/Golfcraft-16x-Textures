@@ -1,0 +1,30 @@
+name: Build pack
+
+on:
+  push:
+    branches: [main]
+    paths: [assets/**, pack.mcmeta, pack.png]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: build-${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip and release
+        run: |
+          git archive --format=zip -o golfcraft.zip HEAD pack.mcmeta pack.png assets
+          {
+            echo "Paste into server.properties, then restart the server:"
+            echo '```'
+            echo "resource-pack=https\\://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/golfcraft.zip"
+            echo "resource-pack-sha1=$(sha1sum golfcraft.zip | cut -d' ' -f1)"
+            echo '```'
+          } > notes.md
+          # Not marked latest: servers on the old releases/latest link expect v1's SHA-1 and would refuse players.
+          gh release create "$TAG" golfcraft.zip --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md --latest=false
