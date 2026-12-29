@@ -1,0 +1,58 @@
+{
+  "pad.speed_boost": {
+    "sounds": [
+      {
+        "name": "golfcraft:pad/ar_speed_boost.1",
+        "volume": 0.8
+      },
+      {
+        "name": "golfcraft:pad/ar_speed_boost.2",
+        "volume": 0.8
+      },
+      {
+        "name": "golfcraft:pad/ar_speed_boost.3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "pad.jump_big": {
+    "sounds": [
+      {
+        "name": "golfcraft:pad/ar_jump_big.1",
+        "volume": 0.8
+      },
+      {
+        "name": "golfcraft:pad/ar_jump_big.2",
+        "volume": 0.8
+      },
+      {
+        "name": "golfcraft:pad/ar_jump_big.3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "pad.jump_big_alert": {
+    "sounds": [
+      {
+        "name": "golfcraft:pad/ar_jump_big_alert",
+        "volume": 0.8
+      }
+    ]
+  },
+  "pad.mega_launcher": {
+    "sounds": [
+      {
+        "name": "golfcraft:pad/ar_mega_launcher.1",
+        "volume": 0.9
+      },
+      {
+        "name": "golfcraft:pad/ar_mega_launcher.2",
+        "volume": 0.9
+      },
+      {
+        "name": "golfcraft:pad/ar_mega_launcher.3",
+        "volume": 0.9
+      }
+    ]
+  }
+}
